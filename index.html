@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fidji Pierre — Apprenti Ingénieur Cybersécurité</title>
+<meta name="description" content="Portfolio de Fidji Pierre, apprenti ingénieur cybersécurité. GRC, IAM, analyse de risque EBIOS RM, sécurité opérationnelle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & VARIABLES ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --forest: #2D4A3E;
+  --forest-deep: #1E3328;
+  --forest-light: #3A6152;
+  --copper: #C47D5A;
+  --copper-light: #D4A87C;
+  --copper-glow: #E8C4A8;
+  --cream: #F2EDE6;
+  --cream-dark: #E8E0D5;
+  --anthracite: #333333;
+  --anthracite-light: #555555;
+  --white: #FAFAF7;
+
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+
+  --section-padding: clamp(4rem, 10vh, 7rem) clamp(1.5rem, 5vw, 4rem);
+  --max-width: 1100px;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--anthracite);
+  background: var(--white);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* ========== NAVIGATION ========== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(242, 237, 230, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(45, 74, 62, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+.nav.scrolled {
+  box-shadow: 0 2px 20px rgba(45, 74, 62, 0.08);
+}
+
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--forest);
+  letter-spacing: 0.01em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--anthracite-light);
+  letter-spacing: 0.02em;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--copper);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--forest); }
+.nav-links a:hover::after { width: 100%; }
+
+/* Hamburger */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--forest);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--section-padding);
+  padding-top: 70px;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  max-width: 700px;
+  max-height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196, 125, 90, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -10%;
+  left: -5%;
+  width: 40vw;
+  height: 40vw;
+  max-width: 500px;
+  max-height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45, 74, 62, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: var(--max-width);
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-text { animation: fadeUp 0.8s ease both; }
+
+.hero-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--copper);
+  background: rgba(196, 125, 90, 0.1);
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  margin-bottom: 1.5rem;
+}
+
+.hero-text h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  color: var(--forest);
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+
+.hero-text h1 span {
+  display: block;
+  color: var(--copper);
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  color: var(--anthracite-light);
+  font-weight: 300;
+  margin-bottom: 2rem;
+  max-width: 480px;
+  font-style: italic;
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--forest);
+  color: var(--cream);
+}
+
+.btn-primary:hover {
+  background: var(--forest-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(45, 74, 62, 0.2);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--forest);
+  border: 1.5px solid var(--forest);
+}
+
+.btn-secondary:hover {
+  background: var(--forest);
+  color: var(--cream);
+  transform: translateY(-2px);
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.avatar-block {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: var(--forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: var(--copper-glow);
+  position: relative;
+}
+
+.avatar-block::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 2px solid var(--copper-light);
+  opacity: 0.3;
+}
+
+.avatar-block::after {
+  content: '';
+  position: absolute;
+  inset: -28px;
+  border-radius: 50%;
+  border: 1px dashed var(--copper-light);
+  opacity: 0.15;
+}
+
+/* ========== SECTIONS COMMON ========== */
+.section {
+  padding: var(--section-padding);
+}
+
+.section-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  color: var(--forest);
+  margin-bottom: 1rem;
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--anthracite-light);
+  font-weight: 300;
+  max-width: 600px;
+  margin-bottom: 3rem;
+}
+
+/* ========== ABOUT ========== */
+.about {
+  background: var(--white);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 1.05rem;
+  color: var(--anthracite);
+  margin-bottom: 1.25rem;
+  font-weight: 300;
+}
+
+.about-text strong {
+  font-weight: 500;
+  color: var(--forest);
+}
+
+.about-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.stat-card {
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--copper);
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--forest);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--anthracite-light);
+  font-weight: 400;
+  margin-top: 0.15rem;
+}
+
+/* ========== COMPETENCES ========== */
+.competences {
+  background: var(--cream);
+}
+
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.comp-card {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 1.75rem;
+  border: 1px solid rgba(45, 74, 62, 0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.comp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(45, 74, 62, 0.08);
+}
+
+.comp-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.comp-icon.grc { background: rgba(196, 125, 90, 0.12); color: var(--copper); }
+.comp-icon.iam { background: rgba(45, 74, 62, 0.1); color: var(--forest); }
+.comp-icon.infra { background: rgba(212, 168, 124, 0.15); color: var(--copper); }
+.comp-icon.tools { background: rgba(45, 74, 62, 0.08); color: var(--forest-light); }
+
+.comp-card h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 0.75rem;
+}
+
+.comp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.comp-tag {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--anthracite-light);
+  background: var(--cream);
+  padding: 0.3rem 0.65rem;
+  border-radius: 100px;
+}
+
+/* ========== EXPERIENCE TIMELINE ========== */
+.experience {
+  background: var(--white);
+}
+
+.timeline {
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--copper), var(--cream-dark));
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+.timeline-item:last-child { margin-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: -2.5rem;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--copper);
+}
+
+.timeline-item.main .timeline-dot {
+  background: var(--copper);
+  box-shadow: 0 0 0 4px rgba(196, 125, 90, 0.15);
+}
+
+.timeline-item.secondary .timeline-dot {
+  border-color: var(--cream-dark);
+  background: var(--cream-dark);
+}
+
+.timeline-date {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--copper);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.3rem;
+}
+
+.timeline-item.secondary .timeline-date {
+  color: var(--anthracite-light);
+}
+
+.timeline-role {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 0.15rem;
+}
+
+.timeline-company {
+  font-size: 0.9rem;
+  color: var(--anthracite-light);
+  margin-bottom: 0.5rem;
+}
+
+.timeline-desc {
+  font-size: 0.92rem;
+  color: var(--anthracite);
+  font-weight: 300;
+  line-height: 1.65;
+  max-width: 600px;
+}
+
+.timeline-desc ul {
+  list-style: none;
+  margin-top: 0.5rem;
+}
+
+.timeline-desc ul li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-bottom: 0.35rem;
+}
+
+.timeline-desc ul li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--copper);
+  font-weight: 500;
+}
+
+/* ========== PROJETS ========== */
+.projets {
+  background: var(--cream);
+}
+
+.projets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.projet-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 2rem;
+  border: 1px solid rgba(45, 74, 62, 0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.projet-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(45, 74, 62, 0.08);
+}
+
+.projet-type {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 0.75rem;
+}
+
+.projet-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--forest);
+  margin-bottom: 0.75rem;
+}
+
+.projet-card p {
+  font-size: 0.92rem;
+  color: var(--anthracite-light);
+  font-weight: 300;
+  flex-grow: 1;
+  margin-bottom: 1.25rem;
+}
+
+.projet-techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.projet-tech {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--forest);
+  background: rgba(45, 74, 62, 0.07);
+  padding: 0.25rem 0.6rem;
+  border-radius: 100px;
+}
+
+/* ========== CERTIFICATIONS ========== */
+.certifications {
+  background: var(--white);
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.cert-card {
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.cert-card:hover { transform: translateY(-3px); }
+
+.cert-issuer {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 0.5rem;
+}
+
+.cert-name {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--forest);
+  margin-bottom: 0.25rem;
+}
+
+.cert-status {
+  font-size: 0.8rem;
+  color: var(--anthracite-light);
+  font-weight: 300;
+}
+
+.formation-list {
+  margin-top: 2.5rem;
+}
+
+.formation-item {
+  display: flex;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+.formation-item:last-child { border-bottom: none; }
+
+.formation-year {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--copper);
+  min-width: 100px;
+}
+
+.formation-name {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--forest);
+}
+
+.formation-school {
+  font-size: 0.85rem;
+  color: var(--anthracite-light);
+  font-weight: 300;
+}
+
+/* ========== CONTACT ========== */
+.contact {
+  background: var(--forest);
+  color: var(--cream);
+}
+
+.contact .section-label { color: var(--copper-light); }
+.contact .section-title { color: var(--cream); }
+.contact .section-desc { color: rgba(242, 237, 230, 0.7); }
+
+.contact-links {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.75rem;
+  border-radius: 8px;
+  background: rgba(242, 237, 230, 0.08);
+  border: 1px solid rgba(242, 237, 230, 0.12);
+  color: var(--cream);
+  font-size: 0.95rem;
+  font-weight: 400;
+  transition: all 0.3s;
+}
+
+.contact-link:hover {
+  background: rgba(242, 237, 230, 0.15);
+  transform: translateY(-2px);
+}
+
+.contact-link svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--copper-light);
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background: var(--forest-deep);
+  color: rgba(242, 237, 230, 0.4);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.8rem;
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: rgba(242, 237, 230, 0.97);
+    backdrop-filter: blur(16px);
+    padding: 1.5rem 2rem;
+    gap: 1.25rem;
+    border-bottom: 1px solid rgba(45, 74, 62, 0.08);
+  }
+  .nav-toggle { display: flex; }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2.5rem;
+  }
+  .hero-subtitle { margin-left: auto; margin-right: auto; }
+  .hero-cta-group { justify-content: center; }
+  .hero-visual { order: -1; }
+  .avatar-block { width: 180px; height: 180px; font-size: 3.5rem; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .about-stats { flex-direction: row; flex-wrap: wrap; }
+  .stat-card { flex: 1; min-width: 140px; }
+
+  .formation-item { flex-direction: column; gap: 0.25rem; }
+
+  .contact-links { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">F. Pierre</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">A propos</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#experience">Expérience</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">Disponible septembre 2025</div>
+      <h1>Fidji Pierre<span>Apprenti Ingénieur Cybersécurité</span></h1>
+      <p class="hero-subtitle">De la comptabilité aux systèmes d'information : sécuriser ce qui compte.</p>
+      <div class="hero-cta-group">
+        <a href="#contact" class="btn btn-primary">Me contacter</a>
+        <a href="#projets" class="btn btn-secondary">Voir mes projets</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="avatar-block">FP</div>
+    </div>
+  </div>
+</section>
+
+<!-- A PROPOS -->
+<section class="section about" id="about">
+  <div class="section-inner">
+    <div class="section-label">A propos</div>
+    <div class="section-title">Un parcours atypique, une vision transverse</div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Je n'ai pas atterri dans le milieu de la cybersécurité de manière classique. Partant d'un <strong>BTS Comptabilité, du marketing digital, l'entrepreneuriat et le commerce</strong>. Chacune de ces expériences m'a appris à analyser différents systèmes de fonctionnement, comprendre les contraintes métiers et m'adapter rapidement à de nouveaux environnements.</p>
+        <p>C'est cette capacité à <strong>voir au-delà de la technique</strong> qui fait ma force aujourd'hui : lorsque j'analyse un risque via la méthode EBIOS RM ou qu'il faut manager une campagne de recertification IAM, je comprends l'impact business et la contrainte humaine, <strong>pas seulement la faille technique.</strong></p>
+        <p>Actuellement <strong>assistant RSSI chez Groupe Pasteur Mutualité</strong> et étudiant en Mastère Cybersécurité, je cherche une alternance pour approfondir mes compétences en gouvernance, sécurité opérationnelle ou SOC — avec le même état d'esprit : <strong>avancer, toujours, sans craindre le terrain inconnu.</strong></p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-card">
+          <div class="stat-number">+2 ans</div>
+          <div class="stat-label">en cybersécurité &amp; IT</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">5 secteurs</div>
+          <div class="stat-label">d'expérience professionnelle</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3 certif.</div>
+          <div class="stat-label">obtenues ou en cours</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCES -->
+<section class="section competences" id="competences">
+  <div class="section-inner">
+    <div class="section-label">Compétences</div>
+    <div class="section-title">Domaines d'expertise</div>
+    <div class="section-desc">Compétences développées en formation et en entreprise, à la croisée de la gouvernance et de l'opérationnel.</div>
+    <div class="comp-grid">
+      <div class="comp-card reveal">
+        <div class="comp-icon grc">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Gouvernance, Risque &amp; Conformité</h3>
+        <div class="comp-tags">
+          <span class="comp-tag">EBIOS RM</span>
+          <span class="comp-tag">NIS-2</span>
+          <span class="comp-tag">RGPD</span>
+          <span class="comp-tag">Audit SI</span>
+          <span class="comp-tag">Cartographie des risques</span>
+        </div>
+      </div>
+      <div class="comp-card reveal">
+        <div class="comp-icon iam">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>IAM &amp; Sécurité Opérationnelle</h3>
+        <div class="comp-tags">
+          <span class="comp-tag">Memority</span>
+          <span class="comp-tag">Active Directory</span>
+          <span class="comp-tag">Recertification des droits</span>
+          <span class="comp-tag">SSO</span>
+        </div>
+      </div>
+      <div class="comp-card reveal">
+        <div class="comp-icon infra">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+        </div>
+        <h3>Infrastructure &amp; Réseau</h3>
+        <div class="comp-tags">
+          <span class="comp-tag">Azure</span>
+          <span class="comp-tag">Hyper-V</span>
+          <span class="comp-tag">Zabbix</span>
+          <span class="comp-tag">VLAN</span>
+          <span class="comp-tag">VPN</span>
+          <span class="comp-tag">MFA / EDR</span>
+        </div>
+      </div>
+      <div class="comp-card reveal">
+        <div class="comp-icon tools">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3>Outils &amp; Scripting</h3>
+        <div class="comp-tags">
+          <span class="comp-tag">Power BI</span>
+          <span class="comp-tag">PowerShell</span>
+          <span class="comp-tag">Ansible</span>
+          <span class="comp-tag">Python</span>
+          <span class="comp-tag">ITIL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section experience" id="experience">
+  <div class="section-inner">
+    <div class="section-label">Parcours</div>
+    <div class="section-title">Expériences professionnelles</div>
+    <div class="section-desc">De la gestion comptable à la sécurité des systèmes d'information — chaque étape a construit la suivante.</div>
+    <div class="timeline reveal">
+
+      <div class="timeline-item main">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2025 — Présent</div>
+        <div class="timeline-role">Assistant RSSI</div>
+        <div class="timeline-company">Groupe Pasteur Mutualité — Paris</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Pilotage d'un appel d'offres pour une nouvelle solution IAM (Memority)</li>
+            <li>Campagnes de recertification des droits d'accès</li>
+            <li>Management et intégration de la solution IAM</li>
+            <li>Analyse de risque EBIOS RM et cartographie opérationnelle</li>
+            <li>Conception de dashboards Power BI pour le suivi des risques</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item main">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Stage</div>
+        <div class="timeline-role">Technicien Informatique Systèmes &amp; Réseaux</div>
+        <div class="timeline-company">Roux Informatique</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Administration Windows Server / Active Directory</li>
+            <li>Gestion des comptes utilisateurs et politiques de sécurité</li>
+            <li>Configuration et dépannage réseau local</li>
+            <li>Intégration de solutions VPN et messagerie</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item secondary">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2020 — 2024</div>
+        <div class="timeline-role">Auto-entrepreneur multi-services</div>
+        <div class="timeline-company">Accompagnement de TPE</div>
+        <div class="timeline-desc">Gestion, comptabilité et commercial dans le bâtiment, l'agriculture et la vente. Une école de terrain qui a forgé l'adaptabilité et la rigueur.</div>
+      </div>
+
+      <div class="timeline-item secondary">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2020</div>
+        <div class="timeline-role">Rédacteur web / Assistant expert-comptable</div>
+        <div class="timeline-company">Petite Bouillote / Cabinet Finasec</div>
+        <div class="timeline-desc">Premières expériences professionnelles en rédaction et en comptabilité, construisant une base de rigueur analytique.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section class="section projets" id="projets">
+  <div class="section-inner">
+    <div class="section-label">Réalisations</div>
+    <div class="section-title">Projets</div>
+    <div class="section-desc">Sélection de projets académiques et professionnels.</div>
+    <div class="projets-grid">
+
+      <div class="projet-card reveal">
+        <div class="projet-type">Projet professionnel — GPM</div>
+        <h3>Analyse de risque EBIOS RM</h3>
+        <p>Conduite d'une analyse de risque complète selon la méthodologie EBIOS RM : identification des valeurs métier, cartographie des menaces, scénarios opérationnels et stratégiques, et plan de traitement des risques.</p>
+        <div class="projet-techs">
+          <span class="projet-tech">EBIOS RM</span>
+          <span class="projet-tech">Power BI</span>
+          <span class="projet-tech">Cartographie</span>
+        </div>
+      </div>
+
+      <div class="projet-card reveal">
+        <div class="projet-type">Projet professionnel — GPM</div>
+        <h3>Appel d'offres &amp; déploiement IAM</h3>
+        <p>Rédaction de l'appel d'offres pour la solution IAM Memority, évaluation des réponses fournisseurs, puis pilotage de l'intégration et campagnes de recertification des droits.</p>
+        <div class="projet-techs">
+          <span class="projet-tech">IAM</span>
+          <span class="projet-tech">Memority</span>
+          <span class="projet-tech">Active Directory</span>
+          <span class="projet-tech">SSO</span>
+        </div>
+      </div>
+
+      <div class="projet-card reveal">
+        <div class="projet-type">Projet académique</div>
+        <h3>Infrastructure cloud hybride pour PME</h3>
+        <p>Conception et déploiement d'une infrastructure combinant Microsoft Azure et un cluster Hyper-V : audit SI, migration de postes, déploiement Zabbix HA, conformité NIS-2/RGPD.</p>
+        <div class="projet-techs">
+          <span class="projet-tech">Azure</span>
+          <span class="projet-tech">Hyper-V</span>
+          <span class="projet-tech">Zabbix</span>
+          <span class="projet-tech">Ansible</span>
+          <span class="projet-tech">PowerShell DSC</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS & FORMATIONS -->
+<section class="section certifications" id="certifications">
+  <div class="section-inner">
+    <div class="section-label">Certifications &amp; Formations</div>
+    <div class="section-title">Parcours académique</div>
+
+    <div class="cert-grid reveal">
+      <div class="cert-card">
+        <div class="cert-issuer">Google / Coursera</div>
+        <div class="cert-name">Cybersécurité Google</div>
+        <div class="cert-status">Obtenue</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-issuer">EC-Council</div>
+        <div class="cert-name">Certified Cybersecurity Technician (C|CT)</div>
+        <div class="cert-status">Obtenue</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-issuer">Cisco</div>
+        <div class="cert-name">CCNA</div>
+        <div class="cert-status">En cours</div>
+      </div>
+    </div>
+
+    <div class="formation-list reveal">
+      <div class="formation-item">
+        <div class="formation-year">2025 — 2027</div>
+        <div>
+          <div class="formation-name">Mastère 2 Cybersécurité — Ingénieur Systèmes, Réseaux et Cybersécurité</div>
+          <div class="formation-school">Nexa Digital School, Paris</div>
+        </div>
+      </div>
+      <div class="formation-item">
+        <div class="formation-year">2025</div>
+        <div>
+          <div class="formation-name">Administrateur Système et Réseau, Cybersécurité</div>
+          <div class="formation-school">Cyber Management School, Paris</div>
+        </div>
+      </div>
+      <div class="formation-item">
+        <div class="formation-year">2020 — 2022</div>
+        <div>
+          <div class="formation-name">Graduate Marketing Digital</div>
+          <div class="formation-school">Comnisia Online Business School</div>
+        </div>
+      </div>
+      <div class="formation-item">
+        <div class="formation-year">2018 — 2020</div>
+        <div>
+          <div class="formation-name">BTS Comptabilité et Gestion</div>
+          <div class="formation-school">Lycée Galilée, Cergy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="section-inner">
+    <div class="section-label">Contact</div>
+    <div class="section-title">Travaillons ensemble</div>
+    <div class="section-desc">Disponible pour une alternance en cybersécurité à partir de septembre 2025, au rythme de 3 semaines en entreprise / 1 semaine en cours.</div>
+    <div class="contact-links">
+      <a href="mailto:Fidji.pierre971@outlook.fr" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+        Fidji.pierre971@outlook.fr
+      </a>
+      <a href="https://www.linkedin.com/in/fidji-pierre-8392a0210" target="_blank" rel="noopener" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/Fidji971" target="_blank" rel="noopener" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  &copy; 2025 Fidji Pierre. Tous droits réservés.
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Mobile menu
+const toggle = document.getElementById('navToggle');
+const links = document.getElementById('navLinks');
+toggle.addEventListener('click', () => {
+  links.classList.toggle('open');
+  const spans = toggle.querySelectorAll('span');
+  if (links.classList.contains('open')) {
+    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+  } else {
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  }
+});
+
+// Close mobile menu on link click
+links.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    links.classList.remove('open');
+    const spans = toggle.querySelectorAll('span');
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  });
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
